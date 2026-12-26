@@ -1,0 +1,10 @@
+[mcp_servers.nx-mcp]
+command = "npx"
+args = [ "nx", "mcp", "--minimal" ]
+
+[features]
+multi_agent = true
+
+
+[plugins."nx@nx-plugins"]
+enabled = true
