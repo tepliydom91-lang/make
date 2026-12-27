@@ -1,0 +1,7 @@
+set -e
+
+npm run branch:check
+npx lint-staged
+npm run lint
+npm run typecheck
+npm run test

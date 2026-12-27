@@ -2,22 +2,68 @@
   "name": "@org/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc -p apps/frontend/tsconfig.json --noEmit && tsc -p apps/api/tsconfig.app.json --noEmit --emitDeclarationOnly false",
+    "lint": "nx run-many -t lint --projects=frontend,api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "nx run-many -t build --projects=frontend,api",
+    "prepare": "husky",
+    "branch:check": "node scripts/check-branch.mjs",
+    "test": "tsx --tsconfig apps/api/tsconfig.app.json --test \"apps/api/src/**/*.test.ts\""
+  },
   "private": true,
-  "dependencies": {},
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@nestjs/schematics": "^12.0.0",
+    "@nestjs/testing": "^12.0.0",
     "@nx/js": "24.2.0",
+    "@nx/nest": "^24.2.0",
+    "@nx/next": "^24.2.0",
+    "@nx/node": "24.2.0",
+    "@nx/web": "24.2.0",
+    "@nx/webpack": "^24.2.0",
     "@swc-node/register": "1.11.1",
+    "@swc/cli": "~0.8.1",
     "@swc/core": "1.15.8",
     "@swc/helpers": "0.5.18",
     "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "~16.5.2",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.4",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "nx": "24.2.0",
     "prettier": "^3.8.1",
     "tslib": "^2.3.0",
-    "typescript": "~6.0.3"
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "webpack": "~5.110.0",
+    "webpack-cli": "^7.0.0",
+    "webpack-dev-server": "^6.1.0"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
-  "packageManager": "npm@11.6.2"
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "next": "~16.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
 }
