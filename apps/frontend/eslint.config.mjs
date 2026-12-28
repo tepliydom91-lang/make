@@ -6,7 +6,7 @@ import prettier from 'eslint-config-prettier/flat'
 
 import { createImportsConfig } from '../../eslint.imports.mjs'
 
-export default [
+const eslintConfig = [
   {
     ignores: ['.next/**', 'out/**', 'dist/**', 'next-env.d.ts'],
   },
@@ -28,3 +28,5 @@ export default [
 
   prettier,
 ]
+
+export default eslintConfig

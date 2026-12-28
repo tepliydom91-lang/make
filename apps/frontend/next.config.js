@@ -1,9 +1,12 @@
 //@ts-check
 
+import createNextIntlPlugin from 'next-intl/plugin'
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Next.js options go here
-  // See: https://nextjs.org/docs/app/api-reference/config/next-config-js
+  // Next.js options go here.
 }
 
-module.exports = nextConfig
+export default withNextIntl(nextConfig)
